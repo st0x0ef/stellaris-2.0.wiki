@@ -15,7 +15,7 @@ Each infos in an entry has for id `entry_namespace:entry_id/info_id`. (Ex: For t
 
 Adding info the wiki can be done via datapack. Here what the datapack should looks like.
 
-```json
+```
 ├─ data
 │  └─ [namespace]
 │     └─ wiki
@@ -39,4 +39,10 @@ In the entries folder, create a file that looks like this :
   "icon": "your_namespace:textures/gui/tablet/entry_page.png",
   "id": "your_namespace:your_info"
 }
+``` 
+
+## Creating an info
+
+```java
+//TODO to finish
 ``` 
