@@ -37,3 +37,7 @@ Let's breaking down theses fields :
 ⚠️ : Stellaris is still in alpha and new settings will certainly be added. 
 
 Now you, have your first planet ! You can go in game and it will appear in the launch application on the tablet !
+
+## Custom Sky
+
+To customize the planet sky, we use our library called [Sky Aesthetics](https://modrinth.com/mod/sky-aesthetics/versions). We advise you to check the [wiki](https://github.com/TathanDev/SkyAesthetics/wiki)!
