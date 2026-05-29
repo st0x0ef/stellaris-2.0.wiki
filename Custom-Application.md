@@ -1,6 +1,6 @@
 Stellaris provide a tablet system with various application for the user to use. You can create custom application with our `ApplicationRegistry`
 
-## Creating the Screen
+## Creating the screen
 
 First, you need a screen. The screen can be a simple `Screen` or an `AbstractContainerScreen`.
 
