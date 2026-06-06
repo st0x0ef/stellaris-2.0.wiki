@@ -167,7 +167,7 @@ Here, the `stack` field is a Minecraft field. This means that you can add compon
 If `onlyIcon `is set to true, the item will not be rendered and will only be used as the icon.
 
 #### Entity Component
-```
+```json
 {
       "type": "entity",
       "entity": {
