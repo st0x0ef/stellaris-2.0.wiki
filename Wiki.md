@@ -1,19 +1,21 @@
-Stellaris provides a custom wiki system accessible via the Wiki Application on the tablet.
+Stellaris provides a custom wiki system accessible via the Wiki application on the tablet.
 
-The tablet contains category (named Entry) which contains pages (named Info).
+The tablet contains categories, called Entries, which contain pages, called Infos.
 
-The default entries in stellaris are :
+The default entries in Stellaris are:
 
-- Items (stellaris:items)
-- Mobs (stellaris:mobs)
-- Rocket (stellaris:rocket)
-- Machines (stellaris:machines)
+- Items (`stellaris:items`)
+- Mobs (`stellaris:mobs`)
+- Rocket (`stellaris:rocket`)
+- Machines (`stellaris:machines`)
 
-Each infos in an entry has for id `entry_namespace:entry_id/info_id`. (Ex: For the rocket item in the Rocket entry, it will be `stellaris:rocket/rocket_item`.
+Each Info in an Entry has the following ID format: `entry_namespace:entry_id/info_id`.
 
-## Creating the datapack
+Example: For the Rocket item in the Rocket Entry, the ID would be `stellaris:rocket/rocket_item`.
 
-Adding info the wiki can be done via datapack. Here what the datapack should looks like.
+## Creating the Datapack
+
+Adding Infos to the wiki can be done via a datapack. Here is what the datapack should look like:
 
 ```
 ├─ data
@@ -26,11 +28,13 @@ Adding info the wiki can be done via datapack. Here what the datapack should loo
 └─ pack.mcmeta
 ``` 
 
-We advise you to groups your infos in separate folders inside the infos one. (Ex: `infos/items` or `infos/rocket`)
+We advise you to group your Infos in separate folders inside the `infos` folder.
 
-## Creating a entry
+Example: `infos/items` or `infos/rocket`
 
-In the entries folder, create a file that looks like this :
+## Creating an Entry
+
+In the `entries` folder, create a file that looks like this:
 
 ```json
 {
@@ -39,13 +43,13 @@ In the entries folder, create a file that looks like this :
   "icon": "your_namespace:textures/gui/tablet/entry_page.png",
   "id": "your_namespace:your_info"
 }
-``` 
+```
 
 ## Creating an info
 
-Like we say before, the infos need to be placed in the `data/[namespace]/infos` folder. But it's better to create folders inside the infos folder to don't put all the infos in the same place.
+As mentioned before, Infos need to be placed in the `data/[namespace]/wiki/infos` folder. However, it is better to create folders inside the infos folder so that all Infos are not stored in the same place.
 
-Here what a info file looks like
+Here is what an Info file looks like:
 
 ```json
 {
@@ -91,11 +95,11 @@ Here what a info file looks like
 
 Okay let's see what's in it !
 
-- **id** : this is the identifier of the info.
-- **entryId** : the identifier of the entry where the info is.
-- **title** : the title of the info.
-- **iconType** : this is the icon we can see on the entry page. If the iconType is "item", the icon will be one of the item showed in an item component. If it's entity, it will be one of the entity rendered in an entity component. 
-- **components** : Components are the content of the info. Let's which component can you use !
+- **id** : The identifier of the info.
+- **entryId** : The identifier of the entry where the info is.
+- **title** : The title of the info.
+- **iconType** : This is the icon we can see on the Entry page. If the `iconType` is `"item"`, the icon will be one of the item showed in an item component. If it's `entity`, it will be one of the entity rendered in an entity component. 
+- **components** : Components are the content of the info. Let's see which components you can use !
 
 ### Components
 
@@ -111,14 +115,14 @@ A component object looks like this :
 ```
 
 #### Text Component
-This component his the only one who works differently. You need to use like this :
+This component is the only one that works differently. You need to use it like this:
 ```
 {
       "type": "text",
       "text": "Your text"
 },
 ```
-We use a custom language for the rendering of our text. It's like a custom markdown !
+We use a custom language to render our text. It works like custom Markdown!
 
 | Usage | Name | Description |
 | :--- | :--- | :--- |
@@ -130,4 +134,47 @@ We use a custom language for the rendering of our text. It's like a custom markd
 | [color=blue]My Text[/color] | Color | Change the text color for the text between. All the colors can be found [here]() |
 | [ref=namespace:my_entry/my_info2 | Reference | Allow to navigate to an other page that is in the `namespace:my_entry` entry. |
 
+#### Image component
+This component allows you to render an image.
 
+```json
+{
+      "type": "image",
+      "image": {
+        "location": "namespace:textures/wiki/my_image_whitout_extension",
+        "width": 96,
+        "height": 96,
+        "legend": "My Image"
+      }
+    },
+```
+
+#### Item Component
+```json
+{
+      "type": "item",
+      "item": {
+        "stack": {
+          "count": 1,
+          "id": "stellaris:fluid_tank_t1"
+        },
+        "onlyIcon": true
+      }
+    }
+```
+Here, the `stack` field is a Minecraft field. This means that you can add components, enchant the item, and more!
+
+If `onlyIcon `is set to true, the item will not be rendered and will only be used as the icon.
+
+#### Entity Component
+```
+{
+      "type": "entity",
+      "entity": {
+        "id": "stellaris:parasite_affected_villager_evolved",
+        "scale": 25
+      }
+},
+```
+
+⚠️: This components only works with living entities !
