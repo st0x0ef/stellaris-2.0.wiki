@@ -37,6 +37,6 @@ This is a simple space station configuration.
 ```
 
 
-`items` : a list of item with the number of item needed to build the space station.
-`location` : the identifier of the structure nbt.
-`antenna_position` : the position offset of where the antenna should be placed. With stellaris space station, we automatically place an antenna under a launchpad to allow the player to return on his space station.
+- `items` : a list of item with the number of item needed to build the space station.
+- `location` : the identifier of the structure nbt.
+- `antenna_position` : the position offset of where the antenna should be placed. With stellaris space station, we automatically place an antenna under a launchpad to allow the player to return on his space station.
