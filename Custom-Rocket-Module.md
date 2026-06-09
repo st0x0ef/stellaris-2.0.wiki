@@ -21,7 +21,7 @@ To register a module, you only need to register your module item.
 
 **From an item**
 
-We store the modules in a DataComponent name ROCKET_MODULES (accessible via `DataComponentsRegistry.ROCKET_MODULES` but you can use `ModuleUtils#getRocketModules` to get modules from an item stack
+We store the modules in a `DataComponent` named `ROCKET_MODULES` (accessible via `DataComponentsRegistry.ROCKET_MODULES` but you can use `ModuleUtils#getRocketModules` to get modules from an item stack
 
 **From the rocket entity**
 
