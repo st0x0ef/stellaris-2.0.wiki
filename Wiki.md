@@ -101,6 +101,7 @@ Here a list of basic tag you can use.
 | `__Underline__` | Underline | __Underline__ the text |
 | [color=blue]My Text[/color] | Color | Change the text color for the text between. All the colors can be found [here]() |
 | [ref=namespace:my_entry/my_info2]Displayed text[ref] | Reference | Allow to navigate to an other page that is in the `namespace:my_entry` entry. |
+| [tl=my.translatable.tooltip]Displayed text[tl] | Tooltip | Render a tooltip when the mouse hover the text. |
 
 Now, let see the more complicated tags.
 
