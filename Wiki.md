@@ -8,6 +8,7 @@ The default entries in Stellaris are:
 - Mobs (`stellaris:mobs`)
 - Rocket (`stellaris:rocket`)
 - Machines (`stellaris:machines`)
+- Planets (`stellaris:planets`)
 
 Each Info in an Entry has the following ID format: `entry_namespace:entry_id/info_id`.
 
@@ -24,7 +25,8 @@ Adding Infos to the wiki can be done via a datapack. Here is what the datapack s
 │         └─ entries
 │              └─ your_entry.json
 │         └─ infos
-│              └─ your_info.json
+│              └─ your_entry
+│                    └─ your_info.md
 └─ pack.mcmeta
 ``` 
 
@@ -51,78 +53,44 @@ As mentioned before, Infos need to be placed in the `data/[namespace]/wiki/infos
 
 Here is what an Info file looks like:
 
-```json
-{
-  "components": [
-    {
-      "type": "text",
-      "text": "This is a test [color=yellow]Info file[color]."
-    },
-    {
-      "type": "image",
-      "image": {
-        "location": "stellaris:textures/wiki/rendered_blocks/vacuumator",
-        "width": 96,
-        "height": 96,
-        "legend": "my info"
-      }
-    },
-    {
-      "type": "entity",
-      "entity": {
-        "id": "stellaris:parasite_affected_villager_evolved",
-        "scale": 25
-      }
-    },
-    {
-      "type": "item",
-      "item": {
-        "stack": {
-          "count": 1,
-          "id": "stellaris:antenna"
-        },
-        "onlyIcon": true
-      }
-    }
-  ],
-  "iconType": "item", //Or "entity"
-  "id": "namespace:my_info",
-  "entryId": "namespace:my_entry", //or stellaris one like stellaris:mobs
-  "title": "My Info"
-}
-``` 
+```md
+---
+title: Test Entry
+entryId: stellaris:items
+iconType: item
+associatedBlocks: [stellaris:block,#stellaris:blocks]
+---
 
+This is a **test entry**
 
-Okay let's see what's in it !
+You can display __item__
+[item=stellaris:tablet]
 
-- **id** : The identifier of the info.
-- **entryId** : The identifier of the entry where the info is.
-- **title** : The title of the info.
-- **iconType** : This is the icon we can see on the Entry page. If the `iconType` is `"item"`, the icon will be one of the item showed in an item component. If it's `entity`, it will be one of the entity rendered in an entity component. 
-- **components** : Components are the content of the info. Let's see which components you can use !
+You can add link to other page [ref=stellaris:items/test2]Test2[ref]. 
 
-### Components
+You can even display entities
+[entity=stellaris:lunar_parasite scale=50 width=150 rotation=(0,180,0)]
 
-A component object looks like this :
+Or Images
+[image=stellaris:textures/wiki/rendered_blocks/cable width=96 height=96]
 
-```json
-{
-      "type": "component_name",
-      "component_name" : {
-        //Component config
-       }
-}
 ```
 
-#### Text Component
-This component is the only one that works differently. You need to use it like this:
-```
-{
-      "type": "text",
-      "text": "Your text"
-},
-```
-We use a custom language to render our text. It works like custom Markdown!
+For our wiki, we use our own format : Stellardown™!
+It's like markdown, but better 😎.
+There are two part in a stellardown file : the metadata and the content.
+
+### Metadata
+Here a list of metadata field : 
+| Name| Description |
+| :--- | :--- |
+| title | The title of the entry
+|entryId| The id of the entry 
+|iconType| The type for the icon. If set to ITEM, it will take the first item displayed in the page. If it's ENTITY, it will take the first entity displayed.
+|associatedBlocks | It's a list of blocks or tags that is used when the player right click on a block. It allows to open the page directly 
+
+### Content
+Here a list of basic tag you can use.
 
 | Usage | Name | Description |
 | :--- | :--- | :--- |
@@ -132,49 +100,43 @@ We use a custom language to render our text. It works like custom Markdown!
 | `$$My Text$$` | Obfuscated Text | Make the text become non-sense and weird |
 | `__Underline__` | Underline | __Underline__ the text |
 | [color=blue]My Text[/color] | Color | Change the text color for the text between. All the colors can be found [here]() |
-| [ref=namespace:my_entry/my_info2 | Reference | Allow to navigate to an other page that is in the `namespace:my_entry` entry. |
+| [ref=namespace:my_entry/my_info2]Displayed text[ref] | Reference | Allow to navigate to an other page that is in the `namespace:my_entry` entry. |
 
-#### Image component
-This component allows you to render an image.
+Now, let see the more complicated tags.
 
-```json
-{
-      "type": "image",
-      "image": {
-        "location": "namespace:textures/wiki/my_image_whitout_extension",
-        "width": 96,
-        "height": 96,
-        "legend": "My Image"
-      }
-    },
-```
+#### Item Tag
+Minimal Usage : `[item=stellaris:item]`
 
-#### Item Component
-```json
-{
-      "type": "item",
-      "item": {
-        "stack": {
-          "count": 1,
-          "id": "stellaris:fluid_tank_t1"
-        },
-        "onlyIcon": true
-      }
-    }
-```
-Here, the `stack` field is a Minecraft field. This means that you can add components, enchant the item, and more!
+Full Usage : `[item=stellaris:item scale=10 onlyIcon center]`
 
-If `onlyIcon `is set to true, the item will not be rendered and will only be used as the icon.
+| Parameter | Description | Required |
+| :--- | :--- | :--- | 
+| scale | The size of the item scale=10 | false |
+| onlyIcon| If this in the tag, the item won't be rendered and will be used for the icon of the page | false |
+| center | If the tag should be centered on the `x` axis | false |
 
-#### Entity Component
-```json
-{
-      "type": "entity",
-      "entity": {
-        "id": "stellaris:parasite_affected_villager_evolved",
-        "scale": 25
-      }
-},
-```
+#### Entity Tag
+Minimal Usage : `[entity=stellaris:entity]`
 
-⚠️: This components only works with living entities !
+Full Usage : `[entity=stellaris:entity height=100 width=100 scale=10 rotation=(0,180,0) center]`
+
+| Parameter | Description | Required |
+| :--- | :--- | :--- | 
+| scale | The size of the entity itself | false |
+| rotation| A vector3 that allow to rotate the entity if needed | false |
+| height | The height of the render windows of the entity | false |
+| width| The width of the render windows of the entity | false |
+| center | If the tag should be centered on the `x` axis | false |
+
+#### Image Tag
+Minimal Usage : `[image=stellaris:textures/my_image height=100 width=100]`
+
+Full Usage : `[image=stellaris:textures/my_image height=100 width=100 center]`
+
+| Parameter | Description | Required |
+| :--- | :--- | :--- | 
+| height | The height of the image | true|
+| width| The width of the image | true|
+| center | The width of the image | false|
+| center | If the tag should be centered on the `x` axis | false |
+
