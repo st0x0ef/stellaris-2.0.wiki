@@ -12,11 +12,11 @@ The default entries in Stellaris are:
 
 Each Info in an Entry has the following ID format: `entry_namespace:entry_id/info_id`.
 
-Example: For the Rocket item in the Rocket Entry, the ID would be `stellaris:rocket/rocket_item`.
+**Example:** For the Rocket item in the Rocket Entry, the ID would be `stellaris:rocket/rocket_item`.
 
 ## Creating the Datapack
 
-Adding Infos to the wiki can be done via a datapack. Here is what the datapack should look like:
+Adding Infos to the wiki can be done via a datapack. Here is what the datapack structure should look like:
 
 ```
 ├─ data
@@ -30,9 +30,9 @@ Adding Infos to the wiki can be done via a datapack. Here is what the datapack s
 └─ pack.mcmeta
 ``` 
 
-We advise you to group your Infos in separate folders inside the `infos` folder.
+We advise you to group your Infos into separate folders inside the `infos` folder.
 
-Example: `infos/items` or `infos/rocket`
+**Example:** `infos/items` or `infos/rocket`
 
 ## Creating an Entry
 
