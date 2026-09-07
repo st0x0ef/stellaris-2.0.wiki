@@ -15,7 +15,17 @@ We really recommend you to check the [RocketModule interface](https://github.com
 
 ## Registering a module
 
-To register a module, you only need to register your module item.
+To register a module, you need to register your module item. 
+
+But you also need to register the module itself.
+
+Create a `ModModules` class and register your module
+
+```java
+public static final RegistrySupplier<YourModule> YOUR_MODULE = StellarisRegistries.ROCKET_MODULES.register(IdentifierUtils.id("your_module"), ItemsRegistry.YOUR_MODULE_ITEM);
+
+```  
+
 
 ## Accessing the modules
 
